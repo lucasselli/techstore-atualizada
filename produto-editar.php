@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+exigirAdministrador('catalogo.php');
+?>
+
 
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -5,21 +10,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar produto | TechStore</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=23">
 </head>
 <body>
 
 <header>
-    <a href="index.php" class="marca">
-        <span class="logo-simbolo">T</span>
-        <span class="logo-texto">Tech<span>Store</span><small>.</small></span>
-    </a>
+    <a href="index.php" class="marca"><span class="logo-simbolo"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 3L43 14V34L24 45L5 34V14L24 3Z" stroke="currentColor" stroke-width="3"/><path d="M29 12L17 25H25L19 36L32 21H24L29 12Z" fill="currentColor"/></svg></span><span class="logo-texto">Tech<span>Store</span><small>.</small></span></a>
 
     <nav>
         <a href="index.php">Início</a>
         <a href="catalogo.php" class="ativo">Produtos</a>
-        <a href="login.php">Minha conta</a>
         <a href="carrinho.php">Carrinho</a>
+        <?= menuUsuarioTechStore() ?>
+    
     </nav>
 </header>
 
@@ -61,10 +64,7 @@
 </main>
 
 <footer>
-    <a href="index.php" class="marca marca-footer">
-        <span class="logo-simbolo">T</span>
-        <span class="logo-texto">Tech<span>Store</span><small>.</small></span>
-    </a>
+    <a href="index.php" class="marca marca-footer"><span class="logo-simbolo"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 3L43 14V34L24 45L5 34V14L24 3Z" stroke="currentColor" stroke-width="3"/><path d="M29 12L17 25H25L19 36L32 21H24L29 12Z" fill="currentColor"/></svg></span><span class="logo-texto">Tech<span>Store</span><small>.</small></span></a>
     <p>Tecnologia para ir além.</p>
     <span class="copyright">TechStore © 2026 — Projeto acadêmico.</span>
 </footer>

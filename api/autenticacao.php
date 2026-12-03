@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/config.php';
+
 function verificarToken()
 {
     $cabecalho = '';
@@ -27,7 +29,7 @@ function verificarToken()
     }
 
     $token = trim($matches[1]);
-    $tokenValido = getenv('TECHSTORE_API_TOKEN');
+    $tokenValido = TECHSTORE_API_TOKEN;
 
     if (!$tokenValido || !hash_equals($tokenValido, $token)) {
         http_response_code(401);

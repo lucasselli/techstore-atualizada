@@ -4,7 +4,8 @@
 header('Content-Type: application/json; charset=utf-8');
 
 try {
-    $token = getenv('TECHSTORE_API_TOKEN');
+    require_once __DIR__ . '/config.php';
+    $token = TECHSTORE_API_TOKEN;
 
     if (!$token) {
         http_response_code(500);
@@ -12,7 +13,7 @@ try {
         exit;
     }
 
-    $curl = curl_init('http://localhost/techstore/api/categorias.php');
+    $curl = curl_init('http://127.0.0.1' . rtrim(dirname(dirname($_SERVER['SCRIPT_NAME'])), '/') . '/api/categorias.php');
 
     curl_setopt_array($curl, [
         CURLOPT_RETURNTRANSFER => true,

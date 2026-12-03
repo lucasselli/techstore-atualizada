@@ -2,7 +2,7 @@
 #!/bin/bash
 
 URL="http://localhost/techstore/api/produtos.php"
-TOKEN="TechStoreTeste2026TokenSeguro"
+TOKEN="techstore_local_api_2026_7f3c9a2e8b4d6f1a"
 NOME="Produto Teste Automatizado"
 APROVADOS=0
 FALHAS=0

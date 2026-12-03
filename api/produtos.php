@@ -84,6 +84,15 @@ try {
         responder(200, $produtoDAO->listar());
     }
 
+    if (in_array($metodo, ['POST', 'PUT', 'DELETE'], true)) {
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+        if (empty($_SESSION['usuario_id']) || ($_SESSION['usuario_tipo'] ?? '') !== 'admin') {
+            responder(403, ['erro' => 'Operação permitida somente para administradores.']);
+        }
+    }
+
     if ($metodo === 'POST') {
         $dados = lerDados();
         validarProduto($dados);
